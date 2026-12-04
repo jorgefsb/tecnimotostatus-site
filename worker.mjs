@@ -1,6 +1,9 @@
+import { readMeta, injectMeta } from "./meta.mjs";
+
 export default {
-  async fetch() {
-    return new Response(HTML, {
+  async fetch(request, env) {
+    const meta = await readMeta(env);
+    return new Response(injectMeta(HTML, meta), {
       headers: {
         "content-type": "text/html; charset=utf-8",
         "cache-control": "no-store",
