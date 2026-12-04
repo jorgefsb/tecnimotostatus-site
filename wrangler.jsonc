@@ -2,5 +2,11 @@
   "name": "tecnimoto-status",
   "main": "worker.mjs",
   "compatibility_date": "2024-09-23",
-  "workers_dev": true
+  "workers_dev": true,
+  // Fechas visibles (meta.mjs). Crear una vez con:
+  //   wrangler kv namespace create STATUS_META
+  // y pegar aquí el id que devuelve.
+  "kv_namespaces": [
+    { "binding": "STATUS_META", "id": "PENDIENTE_ID_KV" }
+  ]
 }
